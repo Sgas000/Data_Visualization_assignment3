@@ -1,0 +1,45 @@
+table_name: Untitled Query 11
+main_dttm_col: null
+description: null
+default_endpoint: null
+offset: 0
+cache_timeout: null
+catalog: postgres
+schema: public
+sql: "SELECT p.product_description_length\r\nFROM olist_order_items_dataset oi\r\n\
+  JOIN olist_products_dataset p ON oi.product_id = p.product_id\r\nJOIN olist_orders_dataset\
+  \ o ON oi.order_id = o.order_id\r\nWHERE p.product_description_length IS NOT NULL\r\
+  \ngroup by p.product_description_length"
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: c5d47000-e125-4ca4-8c58-ba6569c84848
+metrics:
+- metric_name: count
+  verbose_name: COUNT(*)
+  metric_type: count
+  expression: COUNT(*)
+  description: null
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+columns:
+- column_name: product_description_length
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+version: 1.0.0
+database_uuid: a57bf832-33c7-4def-b06c-7e8c987e280c

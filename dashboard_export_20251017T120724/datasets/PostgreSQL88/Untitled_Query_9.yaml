@@ -1,0 +1,98 @@
+table_name: Untitled Query 9
+main_dttm_col: null
+description: null
+default_endpoint: null
+offset: 0
+cache_timeout: null
+catalog: postgres
+schema: public
+sql: "SELECT\r\n  c.customer_state              AS customer_state,         \r\n  p.product_category_name\
+  \       AS product_category,       \r\n  oi.product_id                 AS product_id,\
+  \             \r\n  (oi.price + oi.freight_value) AS item_gmv,               \r\n\
+  \  r.review_score                AS review_score            \r\nFROM olist_orders_dataset\
+  \ o\r\nJOIN olist_customers_dataset c\r\n  ON c.customer_id = o.customer_id\r\n\
+  JOIN olist_order_items_dataset oi\r\n  ON oi.order_id = o.order_id\r\nJOIN olist_products_dataset\
+  \ p\r\n  ON p.product_id = oi.product_id\r\nLEFT JOIN olist_order_reviews_dataset\
+  \ r\r\n  ON r.order_id = o.order_id\r\nWHERE o.order_status IN ('delivered','shipped');\
+  \  \r\n"
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 5c17d161-7fd7-4e99-8660-dbbdcaaf7d38
+metrics:
+- metric_name: count
+  verbose_name: COUNT(*)
+  metric_type: count
+  expression: COUNT(*)
+  description: null
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+columns:
+- column_name: item_gmv
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: DECIMAL
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: review_score
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: product_category
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: customer_state
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: product_id
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+version: 1.0.0
+database_uuid: a57bf832-33c7-4def-b06c-7e8c987e280c

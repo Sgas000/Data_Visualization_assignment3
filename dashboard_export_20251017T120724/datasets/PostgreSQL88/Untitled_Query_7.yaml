@@ -1,0 +1,71 @@
+table_name: Untitled Query 7
+main_dttm_col: null
+description: null
+default_endpoint: null
+offset: 0
+cache_timeout: null
+catalog: postgres
+schema: public
+sql: "SELECT\r\n    p.product_category_name        AS product_category,\r\n    c.customer_state\
+  \               AS customer_state,\r\n    count(distinct o.order_id) as count_order\r\
+  \n  FROM olist_orders_dataset o\r\n  JOIN olist_customers_dataset c\r\n    ON c.customer_id\
+  \ = o.customer_id\r\n  JOIN olist_order_items_dataset oi\r\n    ON oi.order_id =\
+  \ o.order_id\r\n  JOIN olist_products_dataset p\r\n    ON p.product_id = oi.product_id\r\
+  \n\tGROUP BY product_category, customer_state\r\n\torder by count_order desc"
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: f376bcd3-15c9-491d-9eac-114ea2fac632
+metrics:
+- metric_name: count
+  verbose_name: COUNT(*)
+  metric_type: count
+  expression: COUNT(*)
+  description: null
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+columns:
+- column_name: count_order
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: LONGINTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: product_category
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: customer_state
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+version: 1.0.0
+database_uuid: a57bf832-33c7-4def-b06c-7e8c987e280c

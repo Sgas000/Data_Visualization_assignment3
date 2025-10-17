@@ -1,0 +1,25 @@
+slice_name: histogram
+description: null
+certified_by: null
+certification_details: null
+viz_type: histogram_v2
+params:
+  datasource: 18__table
+  viz_type: histogram_v2
+  column: product_description_length
+  groupby: []
+  adhoc_filters: []
+  row_limit: 50000
+  bins: 5
+  cumulative: false
+  color_scheme: supersetColors
+  show_legend: true
+  x_axis_format: SMART_NUMBER
+  y_axis_format: SMART_NUMBER
+  extra_form_data: {}
+  dashboards: []
+query_context: '{"datasource":{"id":18,"type":"table"},"force":false,"queries":[{"filters":[],"extras":{"having":"","where":""},"applied_time_extras":{},"columns":["product_description_length"],"annotation_layers":[],"row_limit":50000,"series_limit":0,"order_desc":true,"url_params":{},"custom_params":{},"custom_form_data":{},"post_processing":[{"operation":"histogram","options":{"column":"product_description_length","groupby":[],"bins":5,"cumulative":false}}]}],"form_data":{"datasource":"18__table","viz_type":"histogram_v2","column":"product_description_length","groupby":[],"adhoc_filters":[],"row_limit":50000,"bins":5,"cumulative":false,"color_scheme":"supersetColors","show_legend":true,"x_axis_format":"SMART_NUMBER","y_axis_format":"SMART_NUMBER","extra_form_data":{},"dashboards":[],"force":false,"result_format":"json","result_type":"full"},"result_format":"json","result_type":"full"}'
+cache_timeout: null
+uuid: ec396ca8-3105-4fe7-a0b0-af5ccc5ffa8f
+version: 1.0.0
+dataset_uuid: c5d47000-e125-4ca4-8c58-ba6569c84848
